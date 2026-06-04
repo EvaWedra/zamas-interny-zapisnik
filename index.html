@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#44c1b7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ZAMAS">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>ZAMAS interný zápisník</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="assets/zamas-icon-teal.png">
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="assets/zamas-logo.png" alt="ZAMAS masérska škola">
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="installButton" type="button" title="Pridať na plochu" hidden>＋</button>
+          <button class="icon-button notification-trigger" id="notificationButton" type="button" title="Notifikačné centrum">
+            <span aria-hidden="true">♡</span>
+            <strong id="notificationBadge">0</strong>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="welcome-panel" aria-labelledby="appTitle">
+          <div>
+            <p class="eyebrow">ZAMAS interný zápisník</p>
+            <h1 id="appTitle">Pokojný prehľad úloh pre pobočky</h1>
+            <p>Spoločný zápisník, pripomienkovač a denný plán pre Vrútky a Košice.</p>
+          </div>
+          <div class="profile-card">
+            <label for="currentUser">Prihlásená osoba</label>
+            <select id="currentUser"></select>
+          </div>
+        </section>
+
+        <section class="branch-row" aria-label="Výber pobočky">
+          <div class="segmented" id="branchTabs"></div>
+          <button class="soft-button" id="archiveButton" type="button">Archív</button>
+          <button class="soft-button admin-only" id="usersButton" type="button">Používatelia</button>
+        </section>
+
+        <section class="tools-row">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Vyhľadať úlohu, štítok alebo osobu">
+          </label>
+          <select id="priorityFilter" aria-label="Filtrovať podľa priority">
+            <option value="all">Všetky priority</option>
+            <option value="urgent">Urgentná</option>
+            <option value="important">Dôležitá</option>
+            <option value="normal">Normálna</option>
+            <option value="low">Nízka</option>
+          </select>
+        </section>
+
+        <section class="today-panel" id="today" aria-labelledby="todayTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Denný prehľad</p>
+              <h2 id="todayTitle">Dnes treba riešiť</h2>
+            </div>
+            <button class="primary-button" id="newTaskButton" type="button">＋ Nová úloha</button>
+          </div>
+          <div class="today-list" id="todayList"></div>
+        </section>
+
+        <section class="section-grid" id="sectionGrid" aria-label="Sekcie pobočky"></section>
+
+        <section class="task-area" aria-live="polite">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" id="activeBranchLabel"></p>
+              <h2 id="activeSectionTitle"></h2>
+            </div>
+            <button class="soft-button" id="recurringButton" type="button">Opakované úlohy</button>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <p class="eyebrow" id="drawerKicker"></p>
+            <h2 id="drawerTitle"></h2>
+          </div>
+          <button class="icon-button" id="closeDrawer" type="button" title="Zavrieť">×</button>
+        </div>
+        <div id="drawerContent"></div>
+      </div>
+    </aside>
+
+    <template id="taskFormTemplate">
+      <form class="task-form" id="taskForm">
+        <label>Názov úlohy<input name="title" required maxlength="90"></label>
+        <label>Popis<textarea name="description" rows="3"></textarea></label>
+        <div class="form-grid">
+          <label>Sekcia<select name="section"></select></label>
+          <label>Priradiť<select name="assignee"></select></label>
+          <label>Priorita<select name="priority"></select></label>
+          <label>Stav<select name="status"></select></label>
+        </div>
+        <fieldset>
+          <legend>Štítky</legend>
+          <div class="tag-picker"></div>
+        </fieldset>
+        <label class="file-input">Fotka k úlohe<input name="photo" type="file" accept="image/*"></label>
+        <label class="check-row"><input name="recurring" type="checkbox"> Opakovať ako pravidelnú úlohu</label>
+        <button class="primary-button" type="submit">Uložiť úlohu</button>
+      </form>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+ZAMAS interny zapisnik - navod na otvorenie
+
+Co je v tomto baliku
+- Toto je klikatelny prototyp webovej aplikacie.
+- Da sa otvorit v prehliadaci na pocitaci.
+- Na ulozenie na plochu telefonu ako PWA musi byt aplikacia spustena cez webovu adresu, nie priamo ako subor file://.
+
+Rychle otvorenie na pocitaci
+1. Rozbalte ZIP subor.
+2. Otvorte subor index.html v prehliadaci.
+3. Aplikacia sa zobrazi, ale PWA instalacia a offline rezim nemusia fungovat pri otvoreni ako file://.
+
+Spravne otvorenie ako PWA
+Najlepsie riesenie:
+1. Nahrajte cely priecinok zamas-interny-zapisnik na webhosting alebo do testovacej webovej sluzby.
+2. Otvorte verejnu https adresu v mobile.
+3. V prehliadaci zvolte:
+   - iPhone Safari: Zdielat -> Pridat na plochu
+   - Android Chrome: Menu -> Pridat na plochu / Instalovat aplikaciu
+
+Do docasneho testovania staci aj lokalny server
+Na Macu v priecinku aplikacie spustite:
+python3 -m http.server 4173
+
+Potom otvorte:
+http://127.0.0.1:4173/
+
+Dolezite obmedzenie prototypu
+- Data su teraz ulozene iba v prehliadaci konkretneho zariadenia.
+- Ak to poslete inej osobe, nebude mat spolocnu databazu s ostatnymi.
+- Skutocne pozvanky emailom, prihlasovanie, spolocna databaza a push notifikacie treba doplnit v ostrej serverovej verzii.
+
+Odporucany dalsi krok
+- Nasadit prototyp na testovaciu https adresu, aby ste si ho mohli v telefone ulozit na plochu a ukazat timu.

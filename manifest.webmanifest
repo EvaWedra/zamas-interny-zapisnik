@@ -1,0 +1,37 @@
+{
+  "name": "ZAMAS interný zápisník",
+  "short_name": "ZAMAS",
+  "description": "Interný zápisník, úlohovník a pripomienkovač pre ZAMAS masérsku školu.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff9f2",
+  "theme_color": "#44c1b7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/zamas-icon-teal.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Denný prehľad",
+      "short_name": "Dnes",
+      "url": "./index.html#today"
+    },
+    {
+      "name": "Notifikácie",
+      "short_name": "Hlásenia",
+      "url": "./index.html#notifications"
+    }
+  ]
+}
